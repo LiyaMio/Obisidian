@@ -38,4 +38,40 @@ D. Dataset quality and evaluation
 5. Stratified Selection & Quality Gate 样本选择、覆盖率检查及泄漏审计 
 6. Security Evaluation 使用最终数据集进行 LLM 训练和评估 
 威胁模型
+假设攻击者能够控制 HTTP 请求中的用户输入字段，包括 URL 查询参数、表单字段、JSON 请求体字段和 GraphQL 变量，目标是改变后端实际执行的 SQL 查询。
+排除了 Second-order Injection、Non-relational Backends，以及需要预先绕过身份认证的攻击。
+**B. Samples, Pairs, and Terminology**
+Attack Sample：攻击样本是携带注入 Payload、并且已经实际执行的 HTTP 请求。
+Attack Attempt ：请求是否属于攻击尝试
+Attack Family ：攻击属于哪种类型 
+Exploitation Outcome : 攻击是否产生预期效果
+失败的攻击尝试仍属于攻击样本，不应被划分为正常样本。 
+Benign Twin 与 Reciprocal Pair
+每个攻击样本具有一个正常孪生样本。两者访问同一个 Endpoint，针对同一个 Parameter，仅注入值不同。
+Benign Twin 承担 Matched Control（匹配对照）作用，能够降低模型通过接口名称、参数位置或请求结构判断攻击类别的风险，但无法 完全排除其他数据集偏差
+Boolean-based 布尔型注入利用条件真假产生的响应差异 
+Error-based 报错型注入通过数据库错误暴露相关信息 
+Time-based 时间型注入利用响应延迟反映执行结果 
+Union-based 联合查询型注入改变查询结果的组成 
+Stacked Queries 堆叠查询型注入使后端执行额外 SQL 语句
+**C. Task Views and Release Boundary**
+五类任务
+Detection 判断请求是否属于 SQL 注入尝试 
+Classification 判断攻击属于五种类型中的哪一种 
+Localization 定位被攻击的参数及其所在位置 
+Explanation 将客户端可见证据与安全分析结论关联 
+Remediation 提出具体的防御修复建议
 
+Exploitation 根据目标上下文生成对应的已执行攻击内容；作为单独受限工件发布
+**D. Split Groups and Held-Out Protocols**
+每个样本具有两个分组标识。Payload Group 由同一个攻击模板生成的样本组成；Target Group 根据应用、请求路径和 参数组织样本。攻击样本与正常孪生样本共享两种分组标识。
+
+| 维度   | Payload-held-out | Target-held-out |
+| ---- | ---------------- | --------------- |
+| 留出单位 | 攻击模板组            | 应用、路径与参数组       |
+| 测试目标 | 未见过的注入字符串        | 未见过的注入位置        |
+| 控制泄露 | 相同模板跨集合          | 相同目标跨集合         |
+| 不能保证 | 未见目标泛化           | 未见模板泛化          |
+Target-held-out 留出的是注入目标组合， 并不意味着整个应用程序一定没有在训练集中出现
+## Construction and Quality Assurance
+测试环境：PHP应用
