@@ -96,7 +96,7 @@ Stealth Score 试图衡量攻击样本看起来有多接近合法输入。其基
 Llama-3.1-8B、Qwen2.5-7B、Qwen2.5-14B
 正式推理前冻结数据、提示词、模型摘要、解码设置、代码及模型调用计划，以减少观察测试结果后调整实验配置造 成的偏差。每个样本执行一次 Detection；每个攻击样本额外执行一次五分类 Classification。
 评价指标 Accuracy=(TP+TN)/(TP+TN+FP+FN)；
-真阳率 TPR=TP/(TP+FN)；衡量正类漏检情况
+真阳率 TPR=TP/(TP+FN)；衡量正类漏检情况越高漏检越少
 真音率 TNR=TN/(TN+FP)；正确识别负样本的概率
 Macro-F1 为各类别 F1 的算术平均。 分类任务保留固定五类别计算 Macro-F1，包括当前测试集中没有样本支持的类别，因此完美预测实际出现的类别时 ，Macro-F1 仍可能小于 1
 **B. Stealth-Score Test**
@@ -105,3 +105,11 @@ Macro-F1 为各类别 F1 的算术平均。 分类任务保留固定五类别计
 使用 Qwen2.5-7B-Instruct 作为基础模型，采用 QLoRA 微调。两种数据划分协议分别使用三个随机种子训练，共 六次独立适配训练。
 ## Experimental Results
 ![[SQLi-1796550507075.webp]]
+- P：Payload-held-out；
+- T：Target-held-out。
+P和T覆盖攻击类型不同
+**Detection** 是二分类任务，需要判断一个请求是否属于攻击，因此需要使用攻击样本和良性样本。
+**Classification** 是五分类任务，需要判断攻击属于哪一种 SQL 注入类型，因此只需要使用攻击样本。
+![[SQLi-1796550805815.webp]]
+![[SQLi-1796550916813.webp]]
+用 Qwen2.5-7B-Instruct 作为基座模型，采用 QLoRA 进行微调。
