@@ -19,3 +19,4 @@ LLM的应用催生四项需求：
 - Multiple task views：多任务视图。
 - Group-held-out splits：按组留出的数据划分。
 **提出 LLM-SQLi-Trace 数据集**
+The dataset covers query strings, form fields, JSON request bodies, and GraphQL variables. 
