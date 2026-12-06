@@ -100,3 +100,8 @@ Llama-3.1-8B、Qwen2.5-7B、Qwen2.5-14B
 真音率 TNR=TN/(TN+FP)；正确识别负样本的概率
 Macro-F1 为各类别 F1 的算术平均。 分类任务保留固定五类别计算 Macro-F1，包括当前测试集中没有样本支持的类别，因此完美预测实际出现的类别时 ，Macro-F1 仍可能小于 1
 **B. Stealth-Score Test**
+检验 Stealth Score 是否与检测失败正相关。
+**C. Controlled Adaptation**
+使用 Qwen2.5-7B-Instruct 作为基础模型，采用 QLoRA 微调。两种数据划分协议分别使用三个随机种子训练，共 六次独立适配训练。
+## Experimental Results
+![[SQLi-1796550507075.webp]]
