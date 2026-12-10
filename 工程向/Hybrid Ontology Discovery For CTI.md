@@ -151,3 +151,15 @@ ANCHOR 不是要求 LLM 重新构建整个知识图谱，而是让它针对违�
 三次之后还没修正成功怎么办？ 保留该实体及其映射类型，同时添加 Validation Warning。
 
 ![[ANCHOR-1794798155988.webp]]
+## EVALUATION
+Setup:
+We use a benchmark provided by CTINexus , consisting of 149 CTI reports with manually annotated entities, triplets, and ontology type labels.
+原始benchmark仅支持小规模MALOnt（本体模式），我们额外重建type label，使用更大规模的UCO和STIX2.1。
+模型：GPT-5.4, Claude-Sonnet-4-6, and Gemini-3.1-flas
+![[Hybrid Ontology Discovery For CTI-1796865054842.webp]]
+**A. Ontology Typing Performance**
+ 实体本体类型映射![[Hybrid Ontology Discovery For CTI-1796865096402.webp]]
+ 随着本体规模变小，ANCHOR 的优势明显缩小。
+谓词本体类型映射
+![[Hybrid Ontology Discovery For CTI-1796865161256.webp]]
+实体类型映射通常能够利用实体名称与类别描述的语义相似度；而谓词映射还需要考虑主语、宾语、本体属性的 Domain/Range，以及关系方向。
