@@ -154,8 +154,15 @@ ANCHOR 不是要求 LLM 重新构建整个知识图谱，而是让它针对违�
 ## EVALUATION
 Setup:
 We use a benchmark provided by CTINexus , consisting of 149 CTI reports with manually annotated entities, triplets, and ontology type labels.
-原始benchmark仅支持小规模MALOnt（本体模式），我们额外重建type label，使用更大规模的UCO和STIX2.1。
-模型：GPT-5.4, Claude-Sonnet-4-6, and Gemini-3.1-flas
+149 篇 CTI Reports
+包含人工标注的实体、三元组以及对应的本体类型标签。
+每篇 CTI 报告提供原始威胁情报文本，用于识别：
+- **Entity**：恶意软件、威胁组织、漏洞、攻击工具等。
+- **Triplet**：由主体、关系和客体组成的语义关系。
+- **Ontology Type**：实体对应的 Class URI、关系对应的 Property URI。
+原始benchmark仅支持小规模MALOnt（本体模式），我们额外扩展type label，使用更大规模的UCO和STIX2.1。
+模型：GPT-5.4, Claude-Sonnet-4-6, and Gemini-3.1-flash 生成候选本体标签，人工检查冲突
+最终生成GroundTruth
 ![[Hybrid Ontology Discovery For CTI-1796865054842.webp]]
 **A. Ontology Typing Performance**
  实体本体类型映射![[Hybrid Ontology Discovery For CTI-1796865096402.webp]]
